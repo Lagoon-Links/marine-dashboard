@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Marine Weather Station</title>
+
+<style>
+:root {
+    --bg: radial-gradient(circle at top, #3b4248, #0a0c0e);
+    --panel: #1a1f24;
+    --text: #ddd;
+    --accent: red;
+    --gauge: #aaa;
+}
+
+/* DAY MODE (tan + teal) */
+body.day {
+    --bg: #e8dcc8;
+    --panel: #d9cbb3;
+    --text: #1e2a2f;
+    --accent: #007c91;
+    --gauge: #3a4a52;
+}
+
+/* NIGHT MODE */
+body.night {
+    --bg: #000;
+    --text: #ff4444;
+    --accent: #ff4444;
+    --gauge: #ff4444;
+}
+
+body {
+    margin: 0;
+    font-family: Segoe UI, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    font-size: 18px;
+    padding: 4px;
+    border-bottom: 2px solid rgba(0,0,0,0.3);
+}
+
+#time, #gps, #sunRow {
+    font-size: 12px;
+}
+
+/* ALERT */
+#alertBar {
+    height: 24px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* LAYOUT */
+.topRow {
+    display: flex;
+    height: 42vh;
+}
+
+.panel {
+    flex: 1;
+    background: var(--panel);
+    border-right: 1px solid rgba(0,0,0,0.2);
+    padding: 4px;
+    text-align: center;
+}
+
+/* GAUGES */
+svg {
+    width: 120px;
+    height: 120px;
+}
+
+text {
+    fill: var(--gauge);
+    font-size: 9px;
+}
+
+/* COMPASS */
+#compass {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ddd, #666);
+    position: relative;
+    margin: auto;
+}
+
+#needle {
+    width: 3px;
+    height: 55px;
+    background: var(--accent);
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform-origin: bottom center;
+}
+
+.compass-label {
+    position: absolute;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#N { top: 2px; left: 50%; transform: translateX(-50%); }
+#S { bottom: 2px; left: 50%; transform: translateX(-50%); }
+#E { right: 2px; top: 50%; transform: translateY(-50%); }
+#W { left: 2px; top: 50%; transform: translateY(-50%); }
+
+/* SWELL */
+#swellArrow {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 16px solid cyan;
+    margin: auto;
+}
+
+/* BUTTON */
+#modeBtn {
+    position: absolute;
+    right: 8px;
+    top: 4px;
+    padding: 3px 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* RADAR */
+#radarContainer {
+    height: 58vh;
+}
+
+#radar {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<button id="modeBtn">Night Mode</button>
+
+<header>
+<div id="date"></div>
+<div id="time"></div>
+<div id="gps">GPS: locating...</div>
+<div id="sunRow">
+<span id="sunrise"></span> | <span id="sunset"></span>
+</div>
+</header>
+
+<div id="alertBar"></div>
+
+<div class="topRow">
+
+<!-- TEMP -->
+<div class="panel">
+<svg viewBox="0 0 160 160">
+<circle cx="80" cy="80" r="70" fill="none"/>
+<g id="tempTicks"></g>
+<line id="tempNeedle" x1="80" y1="80" x2="80" y2="20" stroke-width="3" transform="rotate(0 80 80)"/>
+</svg>
+<div id="tempText"></div>
+</div>
+
+<!-- WIND -->
+<div class="panel">
+<svg viewBox="0 0 160 160">
+<circle cx="80" cy="80" r="70" fill="none"/>
+<g id="windTicks"></g>
+<line id="windNeedle" x1="80" y1="80" x2="80" y2="20" stroke-width="3" transform="rotate(0 80 80)"/>
+</svg>
+<div id="windText"></div>
+</div>
+
+<!-- COMPASS -->
+<div class="panel">
+<div id="compass">
+<div id="needle"></div>
+<div id="N" class="compass-label">N</div>
+<div id="S" class="compass-label">S</div>
+<div id="E" class="compass-label">E</div>
+<div id="W" class="compass-label">W</div>
+</div>
+<div id="windDirText"></div>
+</div>
+
+<!-- MARINE -->
+<div class="panel">
+<div id="waterTemp"></div>
+<div id="tides"></div>
+<div id="buoy"></div>
+<div id="swellArrow"></div>
+</div>
+
+</div>
+
+<!-- RADAR -->
+<div id="radarContainer">
+<iframe id="radar"
+src="https://embed.windy.com/embed2.html?lat=28.35&lon=-80.73&zoom=7&overlay=lightning&stormTracks=true">
+</iframe>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
