@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marine Weather Station</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<button id="modeBtn">Night Mode</button>
+
+<header>
+<div id="date"></div>
+<div id="time"></div>
+<div id="gps">GPS: locating...</div>
+
+<div id="sunRow">
+<span id="sunrise"></span> | <span id="sunset"></span>
+</div>
+</header>
+
+<div id="alertBar"></div>
+
+<div class="topRow">
+
+<div class="panel">
+<svg viewBox="0 0 160 160">
+<circle cx="80" cy="80" r="70" fill="none"/>
+<g id="tempTicks"></g>
+<line id="tempNeedle" x1="80" y1="80" x2="80" y2="20"/>
+</svg>
+<div id="tempText"></div>
+</div>
+
+<div class="panel">
+<svg viewBox="0 0 160 160">
+<circle cx="80" cy="80" r="70" fill="none"/>
+<g id="windTicks"></g>
+<line id="windNeedle" x1="80" y1="80" x2="80" y2="20"/>
+</svg>
+<div id="windText"></div>
+</div>
+
+<div class="panel">
+<div id="compass">
+<div id="needle"></div>
+<div id="N">N</div>
+<div id="S">S</div>
+<div id="E">E</div>
+<div id="W">W</div>
+</div>
+<div id="windDirText"></div>
+</div>
+
+</div>
+
+<div id="radarContainer">
+<iframe id="radar"
+src="https://embed.windy.com/embed2.html?lat=28.35&lon=-80.73&zoom=7&overlay=lightning&stormTracks=true">
+</iframe>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

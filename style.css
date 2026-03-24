@@ -1,0 +1,88 @@
+--text: #1e2a2f;
+    --accent: #007c91;
+}
+
+body.night {
+    --bg: #000;
+    --text: #ff4444;
+    --accent: #ff4444;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 5px;
+    border-bottom: 1px solid #999;
+}
+
+/* PANELS */
+.topRow {
+    display: flex;
+    height: 40vh;
+}
+
+.panel {
+    flex: 1;
+    background: var(--panel);
+    text-align: center;
+    padding: 5px;
+    border-right: 1px solid #999;
+}
+
+/* GAUGES */
+svg {
+    width: 120px;
+    height: 120px;
+}
+
+line {
+    stroke: var(--accent);
+    stroke-width: 3;
+    transform-origin: 80px 80px;
+}
+
+/* COMPASS */
+#compass {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #ccc;
+    position: relative;
+    margin: auto;
+}
+
+#needle {
+    width: 3px;
+    height: 55px;
+    background: var(--accent);
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform-origin: bottom;
+}
+
+/* RADAR */
+#radarContainer {
+    height: 55vh;
+}
+
+#radar {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* BUTTON */
+#modeBtn {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    padding: 5px;
+}
